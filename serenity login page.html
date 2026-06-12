@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Serenity Pathways</title>
+</head>
+
+<body style="
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#f5f9fc;
+">
+
+    <!-- MAIN CONTAINER -->
+    <div style="
+        width:100%;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px 20px;
+        box-sizing:border-box;
+    ">
+
+        <!-- FORM BOX -->
+        <div style="
+            width:100%;
+            max-width:500px;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            box-sizing:border-box;
+        ">
+
+            <!-- TITLE -->
+            <h1 style="
+                text-align:center;
+                color:#2b7a78;
+                margin-bottom:10px;
+            ">
+                Serenity Pathways
+            </h1>
+
+            <p style="
+                text-align:center;
+                color:#555;
+                margin-bottom:30px;
+            ">
+                Create Your Account
+            </p>
+
+            <!-- FORM -->
+            <form onsubmit="return validateForm();">
+
+                <!-- FIRST NAME -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    First Name
+                </label>
+
+                <input 
+                    type="text"
+                    id="firstName"
+                    placeholder="Enter first name"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- SECOND NAME -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Second Name
+                </label>
+
+                <input 
+                    type="text"
+                    id="secondName"
+                    placeholder="Enter second name"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- PHONE NUMBER -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Phone Number
+                </label>
+
+                <input 
+                    type="tel"
+                    id="phone"
+                    placeholder="e.g 0712345678"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:15px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- SEND CODE BUTTON -->
+                <button 
+                    type="button"
+                    onclick="sendCode()"
+                    style="
+                        width:100%;
+                        background:#2b7a78;
+                        color:white;
+                        border:none;
+                        padding:14px;
+                        border-radius:8px;
+                        font-size:16px;
+                        cursor:pointer;
+                        margin-bottom:20px;
+                    "
+                >
+                    Send Confirmation Code
+                </button>
+
+                <!-- CONFIRMATION CODE -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Confirmation Code
+                </label>
+
+                <input 
+                    type="text"
+                    id="userCode"
+                    placeholder="Enter confirmation code"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- AGE -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Age
+                </label>
+
+                <input 
+                    type="number"
+                    id="age"
+                    placeholder="Enter age"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- RESIDENTIAL AREA -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Residential Area
+                </label>
+
+                <input 
+                    type="text"
+                    id="area"
+                    placeholder="Enter residential area"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- PASSWORD -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Create Password
+                </label>
+
+                <input 
+                    type="password"
+                    id="password"
+                    placeholder="Create strong password"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- CONFIRM PASSWORD -->
+                <label style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                ">
+                    Confirm Password
+                </label>
+
+                <input 
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                    required
+                    style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        font-size:16px;
+                        box-sizing:border-box;
+                    "
+                >
+
+                <!-- PASSWORD RULES -->
+                <div style="
+                    background:#f5f9fc;
+                    padding:15px;
+                    border-radius:8px;
+                    margin-bottom:25px;
+                    font-size:14px;
+                    line-height:1.8;
+                    color:#555;
+                ">
+                    
+                  
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <button 
+                    type="submit"
+                    style="
+                        width:100%;
+                        background:#17252a;
+                        color:white;
+                        border:none;
+                        padding:15px;
+                        border-radius:8px;
+                        font-size:17px;
+                        cursor:pointer;
+                        font-weight:bold;
+                    "
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        let generatedCode = "";
+
+        // SEND CONFIRMATION CODE
+        function sendCode(){
+
+            const phone = document.getElementById("phone").value;
+
+            if(phone === ""){
+
+                alert("Please enter phone number first.");
+                return;
+            }
+
+            generatedCode = Math.floor(100000 + Math.random() * 900000);
+
+            alert(
+                "Confirmation code sent to " 
+                + phone + 
+                "\n\nDemo Code: " + generatedCode
+            );
+        }
+
+        // VALIDATE FORM
+        function validateForm(){
+
+            let enteredCode =
+                document.getElementById("userCode").value;
+
+            let password =
+                document.getElementById("password").value;
+
+            let confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            // CHECK IF CODE WAS SENT
+            if(generatedCode === ""){
+
+                alert("Please send confirmation code first.");
+                return false;
+            }
+
+            // CHECK CONFIRMATION CODE
+            if(enteredCode != generatedCode){
+
+                alert("Invalid confirmation code.");
+                return false;
+            }
+
+            // PASSWORD VALIDATION
+            let passwordPattern =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/;
+
+            if(!passwordPattern.test(password)){
+
+                alert(
+                    "Password must contain:\n" +
+                    "- Minimum 6 characters\n" +
+                    "- Uppercase letter\n" +
+                    "- Lowercase letter\n" +
+                    "- Number\n" +
+                    "- Symbol"
+                );
+
+                return false;
+            }
+
+            // CHECK PASSWORD MATCH
+            if(password !== confirmPassword){
+
+                alert("Passwords do not match.");
+                return false;
+            }
+
+            alert("Account created successfully!");
+
+            return true;
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Assessment</title>
+</head>
+
+<body style="margin:0;font-family:Arial;background:#f5f9fc;">
+
+<div style="background:#2b7a78;color:white;padding:20px;text-align:center;">
+<h1>Mental Health Assessment</h1>
+<p>Complete within 3 minutes</p>
+<h2 id="timer">03:00</h2>
+</div>
+
+<div style="padding:20px;">
+
+<h3>1. I feel stressed often</h3>
+
+
+<h3>2. I have sleep problems</h3>
+
+
+<h3>3. I feel overwhelmed</h3>
+
+
+<h3>4. I feel low mood</h3>
+
+<h3>5. I struggle to focus</h3>
+
+
+<br><br>
+
+<button onclick="submitTest()">Submit</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+let time = 180;
+
+let x = setInterval(function(){
+
+let m = Math.floor(time/60);
+let s = time%60;
+
+document.getElementById("timer").innerText =
+("0"+m).slice(-2)+":"+("0"+s).slice(-2);
+
+time--;
+
+if(time < 0){
+clearInterval(x);
+submitTest();
+}
+
+},1000);
+
+function submitTest(){
+
+let score =
+parseInt(q1.value)+
+parseInt(q2.value)+
+parseInt(q3.value)+
+parseInt(q4.value)+
+parseInt(q5.value);
+
+let msg = "";
+
+if(score <= 7){
+msg = "Low stress level.";
+}
+else if(score <= 11){
+msg = "Moderate stress level.";
+}
+else{
+msg = "High stress detected. Professional evaluation recommended.";
+}
+
+document.getElementById("result").innerHTML =
+"Score: " + score + "<br><br>" + msg +
+"<br><br><i>Not a medical diagnosis.</i>";
+
+}
+
+</script>
+
+</body>
+</html>

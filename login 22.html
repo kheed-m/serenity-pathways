@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Serenity Pathways</title>
+</head>
+
+<body style="
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#f5f9fc;
+">
+
+<div style="
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+">
+
+    <div style="
+        width:100%;
+        max-width:450px;
+        background:white;
+        padding:40px;
+        border-radius:15px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        box-sizing:border-box;
+    ">
+
+        <h1 style="
+            text-align:center;
+            color:#2b7a78;
+            margin-bottom:10px;
+        ">
+            Serenity Pathways
+        </h1>
+
+        <p style="
+            text-align:center;
+            color:#555;
+            margin-bottom:30px;
+        ">
+            Login To Your Account
+        </p>
+
+        <form onsubmit="return loginUser();">
+
+            <label style="
+                display:block;
+                margin-bottom:8px;
+                font-weight:bold;
+            ">
+                First Name
+            </label>
+
+            <input type="text"
+                   id="loginName"
+                   required
+                   placeholder="Enter first name"
+                   style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                   ">
+
+            <label style="
+                display:block;
+                margin-bottom:8px;
+                font-weight:bold;
+            ">
+                Phone Number
+            </label>
+
+            <input type="tel"
+                   id="loginPhone"
+                   required
+                   placeholder="Enter phone number"
+                   style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:20px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                   ">
+
+            <label style="
+                display:block;
+                margin-bottom:8px;
+                font-weight:bold;
+            ">
+                Password
+            </label>
+
+            <input type="password"
+                   id="loginPassword"
+                   required
+                   placeholder="Enter password"
+                   style="
+                        width:100%;
+                        padding:14px;
+                        margin-bottom:25px;
+                        border:1px solid #ccc;
+                        border-radius:8px;
+                        box-sizing:border-box;
+                   ">
+
+            <button type="submit"
+                    style="
+                        width:100%;
+                        background:#17252a;
+                        color:white;
+                        border:none;
+                        padding:15px;
+                        border-radius:8px;
+                        font-size:17px;
+                        cursor:pointer;
+                        font-weight:bold;
+                    ">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    function loginUser(){
+
+        let enteredName =
+            document.getElementById("loginName").value;
+
+        let enteredPhone =
+            document.getElementById("loginPhone").value;
+
+        let enteredPassword =
+            document.getElementById("loginPassword").value;
+
+        let savedName =
+            localStorage.getItem("savedFirstName");
+
+        let savedPhone =
+            localStorage.getItem("savedPhone");
+
+        let savedPassword =
+            localStorage.getItem("savedPassword");
+
+        if(
+            enteredName === savedName &&
+            enteredPhone === savedPhone &&
+            enteredPassword === savedPassword
+        ){
+
+            alert("Login successful!");
+
+            window.location.href = "dashboard.php";
+        }
+
+        else{
+
+            alert("Incorrect login details.");
+        }
+
+        return false;
+    }
+
+</script>
+
+
+</body>
+</html>

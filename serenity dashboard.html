@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Serenity Pathways Dashboard</title>
+</head>
+
+<body style="margin:0;font-family:Arial;background:#f5f9fc;">
+
+<div style="background:#2b7a78;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+<h1>Serenity Pathways</h1>
+
+<button onclick="logout()" style="
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+">
+Logout
+</button>
+</div>
+
+<div style="padding:20px;">
+
+<div style="
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+">
+
+<h2 id="welcomeUser"></h2>
+<p>Your mental wellness journey starts here.</p>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+">
+
+<!-- MENTAL HEALTH ASSESSMENT (NEW PAGE LINK) -->
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h3>Mental Health Assessment</h3>
+
+<p>Take a guided psychological questionnaire.</p>
+
+<button onclick="window.location.href='assessment.php'" style="
+background:#2b7a78;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+">
+Start Assessment
+</button>
+
+</div>
+
+<!-- MOOD TRACKER -->
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h3>Mood Tracker</h3>
+
+<button onclick="setMood('Happy 😊')">😊 Happy</button>
+<button onclick="setMood('Neutral 😐')">😐 Neutral</button>
+<button onclick="setMood('Sad 😔')">😔 Sad</button>
+
+<p id="moodResult"></p>
+
+</div>
+
+<!-- JOURNAL -->
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h3>Personal Journal</h3>
+
+<textarea id="journal" style="width:100%;height:100px;"></textarea>
+<br><br>
+<button onclick="saveJournal()">Save Journal</button>
+
+</div>
+
+<!-- BOOKING -->
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h3>Book Session</h3>
+
+<input type="date" id="date">
+<br><br>
+<input type="time" id="time">
+<br><br>
+
+<button onclick="book()">Book</button>
+
+<p id="bookResult"></p>
+
+</div>
+
+<!-- RESOURCES -->
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h3>Resources</h3>
+<ul>
+<li>Stress Management</li>
+<li>Mindfulness</li>
+<li>Anxiety Control</li>
+<li>Sleep Improvement</li>
+</ul>
+
+</div>
+
+<!-- PROFILE -->
+<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h3>User Profile</h3>
+
+<p>Name: <span id="name"></span></p>
+<p>Phone: <span id="phone"></span></p>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+let name = localStorage.getItem("savedFirstName");
+let phone = localStorage.getItem("savedPhone");
+
+document.getElementById("name").innerText = name || "Guest";
+document.getElementById("phone").innerText = phone || "Not found";
+
+document.getElementById("welcomeUser").innerText =
+"Welcome " + (name || "Guest");
+
+function setMood(mood){
+document.getElementById("moodResult").innerText = "Mood: " + mood;
+localStorage.setItem("mood", mood);
+}
+
+function saveJournal(){
+let text = document.getElementById("journal").value;
+localStorage.setItem("journal", text);
+alert("Saved");
+}
+
+function book(){
+let d = document.getElementById("date").value;
+let t = document.getElementById("time").value;
+document.getElementById("bookResult").innerText =
+"Booked for " + d + " at " + t;
+}
+
+function logout(){
+window.location.href = "index.php";
+}
+
+</script>
+
+</body>
+</html>
